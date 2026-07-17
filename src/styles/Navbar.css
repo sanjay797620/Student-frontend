@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+.navbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E3E6F0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.nav-left h2 {
+  font-family: 'Sora', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1B2438;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* Mobile hamburger — hidden on desktop by default */
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  margin-right: 12px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.mobile-menu-btn span {
+  width: 18px;
+  height: 2px;
+  background: #1B2438;
+  border-radius: 2px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-icon,
+.profile-trigger,
+.dropdown-item {
+  font: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.nav-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  background: #F5F6FA;
+  transition: background-color 0.15s ease;
+}
+
+.nav-icon:hover {
+  background: #EFF1F6;
+}
+
+.nav-icon:focus-visible,
+.profile-trigger:focus-visible,
+.dropdown-item:focus-visible {
+  outline: 2px solid #0D9488;
+  outline-offset: 2px;
+}
+
+.profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 24px;
+  transition: background-color 0.15s ease;
+}
+
+.profile-trigger:hover {
+  background: #F5F6FA;
+}
+
+.profile-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #0d9488;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1B2438;
+}
+
+.chevron {
+  font-size: 12px;
+  color: #7A8299;
+  transition: transform 0.15s ease;
+  line-height: 1;
+}
+
+.chevron.open {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  background: #FFFFFF;
+  border: 1px solid #E3E6F0;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(27, 36, 56, 0.08);
+  padding: 6px;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: dropdown-in 0.12s ease;
+}
+
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-item {
+  width: 100%;
+  text-align: left;
+  margin: 0;
+  padding: 9px 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1B2438;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+.dropdown-item:hover {
+  background: #F5F6FA;
+  color: #E1573C;
+}
+
+/* Show hamburger only on mobile */
+@media (max-width: 900px) {
+  .navbar{
+    z-index: 1;
+  }
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .nav-left h2 {
+    font-size: 15px;
+  }
+
+  .profile-name {
+    display: none; /* mobile pe sirf avatar dikhe, jagah bachane ke liye */
+  }
+}

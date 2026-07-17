@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+/* ---------- Page title ---------- */
+
+.page-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #1B2438;
+  margin: 28px 0 4px;
+  position: relative;
+  padding-bottom: 14px;
+}
+
+.page-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 46px;
+  height: 3px;
+  border-radius: 2px;
+  background: #0F9B8E;
+}
+
+/* ---------- Shared card shell ---------- */
+
+.form-box,
+.table-section {
+  background: #FFFFFF;
+  border: 1px solid #E3E6F0;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(27, 36, 56, 0.04), 0 8px 24px rgba(27, 36, 56, 0.05);
+  margin-top: 20px;
+  padding: 22px 24px 26px;
+}
+
+.form-box h3,
+.table-section h3 {
+  font-family: 'Sora', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1B2438;
+  margin: 0 0 18px;
+}
+
+/* ---------- Add counsellor form ---------- */
+
+.form-box form {
+  display: grid;
+  grid-template-columns: 1.2fr 1.4fr 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.form-box input {
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid #E3E6F0;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  color: #1B2438;
+  background: #FAFBFD;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.form-box input::placeholder {
+  color: #9AA3BD;
+}
+
+.form-box input:hover {
+  border-color: #C7CCDC;
+}
+
+.form-box input:focus {
+  border-color: #0F9B8E;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(15, 155, 142, 0.12);
+}
+
+.form-box button[type="submit"] {
+  height: 42px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 8px;
+  background: #1B2438;
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.form-box button[type="submit"]:hover {
+  background: #0F9B8E;
+}
+
+.form-box button[type="submit"]:active {
+  transform: scale(0.97);
+}
+
+.form-box button[type="submit"]:focus-visible,
+.form-box input:focus-visible {
+  outline: 2px solid #0F9B8E;
+  outline-offset: 2px;
+}
+
+/* ---------- Counsellor table ---------- */
+
+.table-section {
+  padding: 0;
+  overflow-x: auto;
+}
+
+.table-section h3 {
+  padding: 22px 24px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+  margin-top: 16px;
+}
+
+thead th {
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #56628A;
+  text-align: left;
+  padding: 14px 24px;
+  border-bottom: 1px solid #E3E6F0;
+  background: #FAFBFD;
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 14px 24px;
+  font-size: 14px;
+  color: #1B2438;
+  border-bottom: 1px solid #EFF1F6;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+  background-color: #F7F9FC;
+}
+
+/* Name reads as a person, matching students/trainers pages */
+.counsellor-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.counsellor-avatar {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Sora', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #6B5FA8, #1B2438);
+}
+
+.cell-muted {
+  color: #56628A;
+}
+
+/* ---------- Delete button ---------- */
+
+.btn-delete {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid #F0CFC5;
+  border-radius: 8px;
+  background: #FCF2EF;
+  color: #E1573C;
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-delete:hover {
+  background: #E1573C;
+  border-color: #E1573C;
+  color: #FFFFFF;
+}
+
+.btn-delete:focus-visible {
+  outline: 2px solid #E1573C;
+  outline-offset: 2px;
+}
+
+/* ---------- Empty state ---------- */
+
+.empty-state {
+  padding: 48px 20px 56px;
+  text-align: center;
+  color: #56628A;
+  font-size: 14px;
+}
+
+.empty-state strong {
+  display: block;
+  font-family: 'Sora', sans-serif;
+  font-size: 16px;
+  color: #1B2438;
+  margin-bottom: 6px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .form-box form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-box button[type="submit"] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-box form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-delete,
+  .form-box button[type="submit"],
+  tbody tr {
+    transition: none;
+  }
+}
+.page-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.page-title-row .page-title {
+  margin: 0;
+}

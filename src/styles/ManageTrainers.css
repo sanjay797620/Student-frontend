@@ -1,0 +1,464 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+/*
+  All selectors in this file are namespaced with `mtr-` (Manage TRainers)
+  so nothing here can collide with global/shared classnames like .field,
+  .form-box, .table-section, etc. that may exist elsewhere in the app.
+  Wrap the page root in className="mtr-page" so the CSS variables below
+  are scoped to this page only.
+*/
+
+.mtr-page {
+  --mtr-ink: #1B2438;
+  --mtr-muted: #56628A;
+  --mtr-line: #E3E6F0;
+  --mtr-line-soft: #EFF1F6;
+  --mtr-surface: #FFFFFF;
+  --mtr-surface-soft: #FAFBFD;
+  --mtr-teal: #0F9B8E;
+  --mtr-teal-soft: rgba(15, 155, 142, 0.1);
+  --mtr-violet: #6B5FA8;
+  --mtr-violet-soft: rgba(107, 95, 168, 0.1);
+  --mtr-red: #E1573C;
+  --mtr-red-soft: rgba(225, 87, 60, 0.08);
+  --mtr-red-line: rgba(225, 87, 60, 0.25);
+  font-family: 'Inter', sans-serif;
+}
+
+/* ---------- Page title ---------- */
+
+.mtr-page-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--mtr-ink);
+  margin: 28px 0 4px;
+  position: relative;
+  padding-bottom: 14px;
+}
+
+.mtr-page-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 46px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--mtr-teal);
+}
+
+/* ---------- Shared card shell ---------- */
+
+.mtr-form-box,
+.mtr-table-section {
+  background: var(--mtr-surface);
+  border: 1px solid var(--mtr-line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(27, 36, 56, 0.04), 0 8px 24px rgba(27, 36, 56, 0.05);
+  margin-top: 20px;
+  padding: 22px 24px 26px;
+}
+
+.mtr-form-box h3,
+.mtr-table-section h3 {
+  font-family: 'Sora', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mtr-ink);
+  margin: 0 0 18px;
+}
+
+/* ---------- Add trainer form ---------- */
+
+.mtr-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 16px;
+  align-items: start;
+}
+
+.mtr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0; /* allow inputs to shrink inside grid tracks instead of overflowing */
+}
+
+.mtr-field--span-2 {
+  grid-column: span 2;
+}
+
+.mtr-field--span-3 {
+  grid-column: 1 / -1;
+}
+
+.mtr-field-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mtr-ink);
+  min-height: 15px; /* keeps rows aligned even when a label has no text */
+}
+
+.mtr-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--mtr-line);
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  color: var(--mtr-ink);
+  background: var(--mtr-surface-soft);
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mtr-input::placeholder {
+  color: #9AA3BD;
+}
+
+.mtr-input:hover {
+  border-color: #C7CCDC;
+}
+
+.mtr-input:focus {
+  border-color: var(--mtr-teal);
+  background: var(--mtr-surface);
+  box-shadow: 0 0 0 3px rgba(15, 155, 142, 0.12);
+}
+
+.mtr-input:invalid:not(:placeholder-shown) {
+  border-color: var(--mtr-red);
+}
+
+/* Hide number input spinner arrows for a cleaner, consistent look */
+.mtr-input[type="number"]::-webkit-outer-spin-button,
+.mtr-input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.mtr-input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.mtr-submit-btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+  height: 42px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 8px;
+  background: var(--mtr-ink);
+  color: var(--mtr-surface);
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.mtr-submit-btn:hover {
+  background: var(--mtr-teal);
+}
+
+.mtr-submit-btn:active {
+  transform: scale(0.97);
+}
+
+.mtr-submit-btn:disabled {
+  background: #C7CCDC;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.mtr-submit-btn:focus-visible,
+.mtr-input:focus-visible {
+  outline: 2px solid var(--mtr-teal);
+  outline-offset: 2px;
+}
+
+/* ---------- Inline feedback banners ---------- */
+
+.mtr-form-banner {
+  grid-column: 1 / -1;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 4px;
+}
+
+.mtr-form-banner--success {
+  background: var(--mtr-teal-soft);
+  border: 1px solid rgba(15, 155, 142, 0.25);
+  color: var(--mtr-teal);
+}
+
+.mtr-form-banner--error {
+  background: var(--mtr-red-soft);
+  border: 1px solid var(--mtr-red-line);
+  color: var(--mtr-red);
+}
+
+.mtr-table-banner {
+  margin: 16px 24px 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: var(--mtr-red-soft);
+  border: 1px solid var(--mtr-red-line);
+  color: var(--mtr-red);
+}
+
+/* ---------- Loading skeleton ---------- */
+
+.mtr-skeleton-row td {
+  padding: 16px 24px;
+}
+
+.mtr-skeleton-bar {
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--mtr-line-soft) 25%, #F7F9FC 50%, var(--mtr-line-soft) 75%);
+  background-size: 200% 100%;
+  animation: mtr-shimmer 1.3s ease-in-out infinite;
+}
+
+@keyframes mtr-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mtr-skeleton-bar { animation: none; }
+}
+
+/* ---------- Trainer table ---------- */
+
+.mtr-table-section {
+  padding: 0;
+  overflow-x: auto;
+}
+
+.mtr-table-section h3 {
+  padding: 22px 24px 0;
+}
+
+.mtr-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+  margin-top: 16px;
+}
+
+.mtr-table thead th {
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--mtr-muted);
+  text-align: left;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--mtr-line);
+  background: var(--mtr-surface-soft);
+  white-space: nowrap;
+}
+
+.mtr-table tbody td {
+  padding: 14px 24px;
+  font-size: 14px;
+  color: var(--mtr-ink);
+  border-bottom: 1px solid var(--mtr-line-soft);
+  vertical-align: middle;
+}
+
+.mtr-table tbody td:first-child,
+.mtr-table tbody td:nth-child(2),
+.mtr-table tbody td:nth-child(3) {
+  white-space: nowrap;
+}
+
+.mtr-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.mtr-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.mtr-table tbody tr:hover {
+  background-color: #F7F9FC;
+}
+
+/* Name reads as a person, matching the students page */
+.mtr-trainer-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.mtr-avatar {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Sora', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--mtr-surface);
+  background: linear-gradient(135deg, var(--mtr-ink), var(--mtr-muted));
+}
+
+.mtr-cell-muted {
+  color: var(--mtr-muted);
+}
+
+/* ---------- Tag pills (expertise + courses) ---------- */
+
+.mtr-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 260px;
+}
+
+.mtr-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mtr-tag--expertise {
+  background: var(--mtr-teal-soft);
+  color: var(--mtr-teal);
+}
+
+.mtr-tag--course {
+  background: var(--mtr-violet-soft);
+  color: var(--mtr-violet);
+}
+
+.mtr-tag--none {
+  font-size: 13px;
+  color: #9AA3BD;
+  font-style: italic;
+}
+
+/* ---------- Delete button ---------- */
+
+.mtr-btn-delete {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid #F0CFC5;
+  border-radius: 8px;
+  background: #FCF2EF;
+  color: var(--mtr-red);
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mtr-btn-delete:hover {
+  background: var(--mtr-red);
+  border-color: var(--mtr-red);
+  color: var(--mtr-surface);
+}
+
+.mtr-btn-delete:focus-visible {
+  outline: 2px solid var(--mtr-red);
+  outline-offset: 2px;
+}
+
+.mtr-btn-delete:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: #FCF2EF;
+  border-color: #F0CFC5;
+  color: var(--mtr-red);
+}
+
+/* ---------- Empty state ---------- */
+
+.mtr-empty-state {
+  padding: 48px 20px 56px;
+  text-align: center;
+  color: var(--mtr-muted);
+  font-size: 14px;
+}
+
+.mtr-empty-state strong {
+  display: block;
+  font-family: 'Sora', sans-serif;
+  font-size: 16px;
+  color: var(--mtr-ink);
+  margin-bottom: 6px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .mtr-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mtr-field--span-2,
+  .mtr-field--span-3 {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .mtr-form {
+    grid-template-columns: 1fr;
+  }
+
+  .mtr-field--span-2,
+  .mtr-field--span-3 {
+    grid-column: auto;
+  }
+
+  .mtr-submit-btn {
+    width: 100%;
+    justify-self: stretch;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mtr-btn-delete,
+  .mtr-submit-btn,
+  .mtr-table tbody tr {
+    transition: none;
+  }
+}
+.mtr-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mtr-title-row .mtr-page-title {
+  margin: 0;
+}

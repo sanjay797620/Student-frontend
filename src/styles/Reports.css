@@ -1,0 +1,509 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+/*
+  All selectors here are namespaced with `rpt-` (RePorTs) so nothing in
+  this file can collide with shared/global classnames elsewhere in the app.
+*/
+
+.rpt-page {
+  --rpt-ink: #1B2438;
+  --rpt-muted: #56628A;
+  --rpt-line: #E3E6F0;
+  --rpt-line-soft: #EFF1F6;
+  --rpt-surface: #FFFFFF;
+  --rpt-surface-soft: #FAFBFD;
+  --rpt-teal: #0F9B8E;
+  --rpt-teal-soft: rgba(15, 155, 142, 0.1);
+  --rpt-violet: #6B5FA8;
+  --rpt-violet-soft: rgba(107, 95, 168, 0.1);
+  --rpt-amber: #C9861A;
+  --rpt-amber-soft: rgba(201, 134, 26, 0.1);
+  --rpt-red: #E1573C;
+  --rpt-red-soft: rgba(225, 87, 60, 0.08);
+  --rpt-red-line: rgba(225, 87, 60, 0.25);
+  font-family: 'Inter', sans-serif;
+}
+
+/* ---------- Header ---------- */
+
+.rpt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.rpt-page-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--rpt-ink);
+  margin: 0 0 4px;
+  position: relative;
+  padding-bottom: 14px;
+}
+
+.rpt-page-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 46px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--rpt-teal);
+}
+
+.rpt-export-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rpt-export-btn {
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--rpt-line);
+  border-radius: 8px;
+  background: var(--rpt-surface);
+  color: var(--rpt-ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.rpt-export-btn:hover {
+  background: var(--rpt-ink);
+  border-color: var(--rpt-ink);
+  color: var(--rpt-surface);
+}
+
+.rpt-export-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rpt-export-btn:focus-visible {
+  outline: 2px solid var(--rpt-teal);
+  outline-offset: 2px;
+}
+
+/* ---------- Filter bar ---------- */
+
+.rpt-filter-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--rpt-surface);
+  border: 1px solid var(--rpt-line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(27, 36, 56, 0.04), 0 8px 24px rgba(27, 36, 56, 0.05);
+  margin-top: 20px;
+  padding: 18px 20px;
+}
+
+.rpt-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+}
+
+.rpt-filter-field--grow {
+  flex: 1 1 220px;
+}
+
+.rpt-filter-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rpt-muted);
+}
+
+.rpt-filter-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--rpt-line);
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  color: var(--rpt-ink);
+  background: var(--rpt-surface-soft);
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rpt-filter-input:hover {
+  border-color: #C7CCDC;
+}
+
+.rpt-filter-input:focus {
+  border-color: var(--rpt-teal);
+  background: var(--rpt-surface);
+  box-shadow: 0 0 0 3px rgba(15, 155, 142, 0.12);
+}
+
+.rpt-filter-clear {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--rpt-red-line);
+  border-radius: 8px;
+  background: var(--rpt-red-soft);
+  color: var(--rpt-red);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.rpt-filter-clear:hover {
+  background: var(--rpt-red);
+  color: var(--rpt-surface);
+}
+
+/* ---------- Banners ---------- */
+
+.rpt-banner {
+  margin-top: 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.rpt-banner--error {
+  background: var(--rpt-red-soft);
+  border: 1px solid var(--rpt-red-line);
+  color: var(--rpt-red);
+}
+
+/* ---------- Summary stats ---------- */
+
+.rpt-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.rpt-stat-card {
+  background: var(--rpt-surface);
+  border: 1px solid var(--rpt-line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(27, 36, 56, 0.04), 0 8px 24px rgba(27, 36, 56, 0.05);
+  padding: 18px 20px;
+}
+
+.rpt-stat-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--rpt-muted);
+  margin: 0 0 8px;
+}
+
+.rpt-stat-value {
+  font-family: 'Sora', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--rpt-ink);
+  margin: 0;
+}
+
+.rpt-c-teal { color: var(--rpt-teal); }
+.rpt-c-purple { color: var(--rpt-violet); }
+.rpt-c-amber { color: var(--rpt-amber); }
+
+/* ---------- Chart card ---------- */
+
+.rpt-chart-card {
+  background: var(--rpt-surface);
+  border: 1px solid var(--rpt-line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(27, 36, 56, 0.04), 0 8px 24px rgba(27, 36, 56, 0.05);
+  margin-top: 20px;
+  padding: 22px 24px 12px;
+}
+
+.rpt-chart-card h3 {
+  font-family: 'Sora', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--rpt-ink);
+  margin: 0 0 4px;
+}
+
+.rpt-chart-subtitle {
+  font-size: 13px;
+  color: var(--rpt-muted);
+  margin: 0 0 14px;
+}
+
+.rpt-chart-legend {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 8px;
+}
+
+.rpt-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--rpt-muted);
+  font-weight: 600;
+}
+
+.rpt-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.rpt-legend-dot--attendance { background: var(--rpt-teal); }
+.rpt-legend-dot--progress { background: var(--rpt-violet); }
+
+/* ---------- Detail table ---------- */
+
+.rpt-table-section {
+  background: var(--rpt-surface);
+  border: 1px solid var(--rpt-line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(27, 36, 56, 0.04), 0 8px 24px rgba(27, 36, 56, 0.05);
+  margin: 20px 0 40px;
+  padding: 0;
+  overflow-x: auto;
+}
+
+.rpt-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 860px;
+}
+
+.rpt-table thead th {
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--rpt-muted);
+  text-align: left;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--rpt-line);
+  background: var(--rpt-surface-soft);
+  white-space: nowrap;
+}
+
+.rpt-table tbody td {
+  padding: 14px 24px;
+  font-size: 14px;
+  color: var(--rpt-ink);
+  border-bottom: 1px solid var(--rpt-line-soft);
+  vertical-align: middle;
+}
+
+.rpt-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.rpt-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.rpt-table tbody tr:hover {
+  background-color: #F7F9FC;
+}
+
+.rpt-cell-name {
+  font-weight: 600;
+}
+
+.rpt-cell-muted {
+  color: var(--rpt-muted);
+}
+
+/* ---------- Progress / attendance bars ---------- */
+
+.rpt-bar-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 140px;
+}
+
+.rpt-bar-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 8px;
+  background: var(--rpt-line-soft);
+  overflow: hidden;
+}
+
+.rpt-bar-fill {
+  height: 100%;
+  border-radius: 8px;
+}
+
+.rpt-level-high { background: var(--rpt-teal); }
+.rpt-level-mid { background: var(--rpt-amber); }
+.rpt-level-low { background: var(--rpt-red); }
+
+.rpt-bar-value {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--rpt-muted);
+  min-width: 34px;
+  text-align: right;
+}
+
+/* ---------- Performance badges ---------- */
+
+.rpt-perf-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rpt-perf-excellent {
+  background: var(--rpt-teal-soft);
+  color: var(--rpt-teal);
+}
+
+.rpt-perf-good {
+  background: var(--rpt-violet-soft);
+  color: var(--rpt-violet);
+}
+
+.rpt-perf-average {
+  background: var(--rpt-amber-soft);
+  color: var(--rpt-amber);
+}
+
+.rpt-perf-poor {
+  background: var(--rpt-red-soft);
+  color: var(--rpt-red);
+}
+
+.rpt-tag-none {
+  font-size: 13px;
+  color: #9AA3BD;
+  font-style: italic;
+}
+
+/* ---------- Loading skeleton ---------- */
+
+.rpt-skeleton-row td {
+  padding: 16px 24px;
+}
+
+.rpt-skeleton-bar {
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--rpt-line-soft) 25%, #F7F9FC 50%, var(--rpt-line-soft) 75%);
+  background-size: 200% 100%;
+  animation: rpt-shimmer 1.3s ease-in-out infinite;
+}
+
+@keyframes rpt-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rpt-skeleton-bar { animation: none; }
+}
+
+/* ---------- Empty state ---------- */
+
+.rpt-empty-state {
+  padding: 48px 20px 56px;
+  text-align: center;
+  color: var(--rpt-muted);
+  font-size: 14px;
+}
+
+.rpt-empty-state strong {
+  display: block;
+  font-family: 'Sora', sans-serif;
+  font-size: 16px;
+  color: var(--rpt-ink);
+  margin-bottom: 6px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1080px) {
+  .rpt-stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .rpt-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rpt-filter-field,
+  .rpt-filter-field--grow {
+    min-width: 0;
+  }
+
+  .rpt-filter-clear {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .rpt-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rpt-export-group {
+    width: 100%;
+  }
+
+  .rpt-export-btn {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rpt-export-btn,
+  .rpt-filter-clear,
+  .rpt-table tbody tr {
+    transition: none;
+  }
+}
+.rpt-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rpt-title-row .rpt-page-title {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .rpt-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

@@ -1,0 +1,461 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --blue-1: #3E5CF6;
+  --blue-2: #6C7BFA;
+  --ink: #1E2A4A;
+  --slate: #6B7690;
+  --line: #E6E9F2;
+  --paper-side: #FFFFFF;
+  --green: #2FB673;
+  --card: #FFFFFF;
+  --absent: #D9483B;
+}
+
+* { box-sizing: border-box; }
+
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+/* =========================================================
+   LEFT — FORM SIDE (white)
+========================================================= */
+
+.login-form-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: #fff;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+}
+
+.mini-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--blue-1), var(--blue-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.mini-brand-name {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.welcome-to {
+  font-size: 14px;
+  color: var(--slate);
+  margin: 0 0 2px;
+}
+
+.brand-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 34px;
+  margin: 0 0 22px;
+  color: var(--ink);
+}
+
+/* =========================================================
+   Gmail-style email chip (step 2 — shown after Next)
+========================================================= */
+
+.email-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px 6px 6px;
+  background: #fff;
+  cursor: pointer;
+  margin: 0 0 20px;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+
+.email-chip:hover {
+  border-color: #C7CEEB;
+  background: #F8F9FD;
+}
+
+.email-chip-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-1), var(--blue-2));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.email-chip-text {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.email-chip svg {
+  color: var(--slate);
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   Fields
+========================================================= */
+
+.field-group { margin-bottom: 16px; }
+
+.field-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: #fff;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.field:hover { border-color: #C7CEEB; }
+
+.field:focus-within {
+  border-color: var(--blue-1);
+  box-shadow: 0 0 0 4px rgba(62,92,246,0.12);
+}
+
+.field > svg { color: var(--slate); flex-shrink: 0; width: 16px; height: 16px; }
+
+.field .valid-icon { color: var(--green) !important; }
+
+.field input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  padding: 2px 0;
+  font-size: 14px;
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+}
+
+.field input::placeholder { color: #A9B1C6; }
+.field input:disabled { color: #A9B1C6; }
+
+.password-toggle {
+  border: none;
+  background: transparent;
+  color: var(--slate);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  flex-shrink: 0;
+  transition: color .15s ease;
+}
+
+.password-toggle:hover { color: var(--ink); }
+
+/* meta row */
+.form-meta-row {
+  display: flex;
+  align-items: center;
+  margin: 2px 0 20px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--slate);
+  cursor: pointer;
+}
+
+.remember input { accent-color: var(--blue-1); width: 14px; height: 14px; }
+
+/* submit */
+.submit-btn.pill-btn {
+  width: 100%;
+  padding: 13px 0;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--blue-1), var(--blue-2));
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: filter .15s ease, transform .08s ease;
+}
+
+.submit-btn.pill-btn:hover:not(:disabled) { filter: brightness(1.06); }
+.submit-btn.pill-btn:active:not(:disabled) { transform: scale(0.99); }
+.submit-btn.pill-btn:disabled { opacity: .7; cursor: default; }
+
+/* error */
+.error {
+  background: #FCEAE8;
+  color: var(--absent);
+  border: 1px solid #F4C7C1;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  margin: 0 0 14px;
+}
+
+.form-footer-link {
+  text-align: center;
+  font-size: 13px;
+  color: var(--slate);
+  margin: 16px 0 6px;
+}
+
+.form-footer-link a {
+  color: var(--blue-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.form-footer-link a:hover { text-decoration: underline; }
+
+.footnote-links {
+  text-align: center;
+  font-size: 11.5px;
+  color: #A9B1C6;
+  margin: 6px 0 0;
+}
+
+/* =========================================================
+   RIGHT — INFO SIDE (blue gradient, curved edge)
+========================================================= */
+
+.login-info-side {
+  flex: 1;
+  position: relative;
+  background: linear-gradient(160deg, var(--blue-1), var(--blue-2));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 64px;
+  color: #fff;
+}
+
+/* FIX: curve-divider was overlapping the heading/paragraph text
+   because it had no z-index and no pointer-events rule. Pinning it
+   to the back of the stacking context and disabling pointer events
+   stops it from covering or intercepting clicks on the info text. */
+.curve-divider {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  height: 100%;
+  width: 90px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+
+.info-content {
+  position: relative;
+  z-index: 2;
+  max-width: 420px;
+  padding-left: 40px;
+}
+
+.info-content h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.info-content h3:not(:first-child) { margin-top: 26px; }
+
+.info-content p {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #E3E7FC;
+  margin: 0;
+}
+
+.feature-list-dots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.feature-list-dots li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #E3E7FC;
+  padding: 7px 0;
+}
+
+.feature-list-dots li svg { color: #FFD873; flex-shrink: 0; }
+
+.illustration {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 62%;
+  max-width: 420px;
+  z-index: 1;
+  opacity: 0.95;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+/* Laptop / small desktop — tighten side padding, shrink info illustration */
+@media (max-width: 1200px) {
+  .login-info-side {
+    padding: 48px 44px;
+  }
+
+  .illustration {
+    width: 56%;
+  }
+}
+
+/* Tablet — info side shrinks but still visible, form gets more room */
+@media (max-width: 1024px) {
+  .login-form-side {
+    flex: 1.1;
+    padding: 32px;
+  }
+
+  .login-info-side {
+    flex: 0.9;
+    padding: 40px 32px;
+  }
+
+  .brand-title {
+    font-size: 30px;
+  }
+
+  .info-content h3 {
+    font-size: 17px;
+  }
+
+  .info-content p,
+  .feature-list-dots li {
+    font-size: 12.5px;
+  }
+}
+
+/* Mobile — hide info panel, center the form, full-width friendly */
+@media (max-width: 780px) {
+  .login-page {
+    min-height: 100dvh;
+  }
+
+  .login-info-side {
+    display: none;
+  }
+
+  .login-form-side {
+    flex: none;
+    width: 100%;
+    padding: 28px 20px;
+    align-items: flex-start;
+    padding-top: 48px;
+  }
+
+  .login-card {
+    max-width: 100%;
+  }
+
+  .brand-title {
+    font-size: 28px;
+    margin-bottom: 18px;
+  }
+
+  .field {
+    padding: 11px 16px;
+  }
+
+  .field input {
+    font-size: 16px; /* prevents iOS auto-zoom on focus */
+  }
+
+  .submit-btn.pill-btn {
+    padding: 14px 0;
+    font-size: 14.5px;
+  }
+}
+
+/* Small phones — tighten spacing further */
+@media (max-width: 380px) {
+  .login-form-side {
+    padding: 20px 16px;
+    padding-top: 36px;
+  }
+
+  .brand-title {
+    font-size: 25px;
+  }
+
+  .mini-brand-row {
+    margin-bottom: 20px;
+  }
+
+  .email-chip-text {
+    max-width: 160px;
+  }
+}
